@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rock Orchestra | Arena of Fire Live UK Tour</title>
+<meta name="description" content="The Rock Orchestra Arena of Fire Live UK Tour. Explore tour dates, reviews, gallery, FAQs and official links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505;
+    --bg-soft:#101010;
+    --panel:#0d0d0d;
+    --panel-soft:#171717;
+    --text:#f6f1e8;
+    --muted:#c9baa7;
+    --gold:#d6ae5a;
+    --gold-soft:#efddb1;
+    --line:rgba(214,174,90,.16);
+    --shadow:0 28px 70px rgba(0,0,0,.5);
+    --max:1220px;
+    --radius:30px;
+    --red:#7a1d13;
+    --red-bright:#a92d1f;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+
+  body{
+    font-family:'Montserrat',sans-serif;
+    background:
+      radial-gradient(circle at top, rgba(214,174,90,.1), transparent 20%),
+      linear-gradient(180deg, #0b0b0b 0%, #050505 44%, #0a0a0a 100%);
+    color:var(--text);
+    overflow-x:hidden;
+  }
+
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  section{padding:4.5rem 1.25rem}
+  .container{max-width:var(--max);margin:0 auto}
+
+  .title{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    line-height:.94;
+    letter-spacing:.03em;
+  }
+
+  .section-title{
+    font-size:clamp(2.5rem,4.9vw,4.8rem);
+    margin-bottom:1rem;
+    text-transform:uppercase;
+  }
+
+  .section-copy{
+    color:var(--muted);
+    line-height:1.8;
+    font-size:1.02rem;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:.6rem;
+    margin-bottom:1rem;
+    color:var(--gold);
+    letter-spacing:.24em;
+    font-size:.78rem;
+    text-transform:uppercase;
+  }
+
+  .eyebrow::before{
+    content:"";
+    width:38px;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold));
+  }
+
+  .fade{
+    opacity:0;
+    transform:translateY(26px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+
+  .fade.visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .topbar{
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(16px);
+    background:rgba(6,6,6,.84);
+    border-bottom:1px solid rgba(214,174,90,.1);
+  }
+
+  .topbar-inner{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:1rem 1.25rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    text-decoration:none;
+  }
+
+  .brand-logo{
+    width:min(255px, 42vw);
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,.22));
+  }
+
+  .nav-links{
+    display:flex;
+    list-style:none;
+    gap:1.15rem;
+    align-items:center;
+  }
+
+  .nav-links a{
+    text-decoration:none;
+    color:var(--muted);
+    font-size:.82rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:52px;
+    padding:.95rem 1.35rem;
+    border-radius:999px;
+    border:1px solid var(--line);
+    text-decoration:none;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:.78rem;
+    font-weight:800;
+    transition:transform .2s ease, background .2s ease;
+  }
+
+  .btn:hover{transform:translateY(-2px)}
+
+  .btn-primary{
+    background:linear-gradient(135deg, #b88414 0%, #f0bf33 100%);
+    color:#080808;
+    box-shadow:0 14px 34px rgba(240,191,51,.22);
+  }
+
+  .btn-secondary{
+    background:rgba(255,255,255,.02);
+    color:var(--text);
+  }
+
+  .hero{
+    position:relative;
+    min-height:92svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:7rem 1.25rem 5rem;
+    text-align:center;
+  }
+
+  .hero-media,
+  .hero-overlay{
+    position:absolute;
+    inset:0;
+  }
+
+  .hero-media video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .hero-overlay{
+    background:
+      linear-gradient(180deg, rgba(5,5,5,.25) 0%, rgba(5,5,5,.52) 30%, rgba(5,5,5,.88) 90%),
+      radial-gradient(circle at center, rgba(214,174,90,.12), transparent 38%);
+  }
+
+  .hero-inner{
+    position:relative;
+    z-index:1;
+    max-width:850px;
+  }
+
+  .hero-logo-lockup{
+    margin:0 auto 1.5rem;
+    width:min(540px, 88vw);
+    max-width:540px;
+  }
+
+  .hero-logo-lockup img{
+    width:100%;
+    margin:0 auto;
+    display:block;
+    filter:drop-shadow(0 14px 36px rgba(0,0,0,.34));
+  }
+
+  .hero-copy{
+    max-width:720px;
+    margin:0 auto;
+    color:#efe2d0;
+    line-height:1.85;
+    font-size:1.06rem;
+    text-shadow:0 10px 24px rgba(0,0,0,.32);
+  }
+
+  .hero-actions{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:.9rem;
+    margin-top:1.6rem;
+  }
+
+  .tour-banner{
+    padding:0;
+  }
+
+  .tour-banner-inner{
+    max-width:100%;
+    padding:1.7rem 1rem;
+    text-align:center;
+    background:
+      linear-gradient(135deg, #4c140c 0%, #7b2013 40%, #a5301f 100%);
+    border-top:1px solid rgba(214,174,90,.12);
+    border-bottom:1px solid rgba(214,174,90,.12);
+  }
+
+  .tour-banner-inner h2{
+    font-size:clamp(2rem,4.6vw,4rem);
+    color:#fff2e5;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+  }
+
+  .about-shell{
+    display:grid;
+    grid-template-columns:minmax(0, .98fr) minmax(0, .9fr);
+    gap:2rem;
+    align-items:stretch;
+    max-width:1240px;
+  }
+
+  .about-copy{
+    padding:.1rem 0 0;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .about-copy .section-title{
+    font-size:clamp(2.4rem,4.4vw,4.9rem);
+    line-height:.94;
+    max-width:none;
+    margin-bottom:1.45rem;
+  }
+
+  .about-copy .section-copy{
+    max-width:35rem;
+    font-size:1rem;
+    line-height:1.9;
+  }
+
+  .about-image img{
+    width:100%;
+    height:100%;
+    min-height:360px;
+    max-height:420px;
+    object-fit:cover;
+    border-radius:22px;
+  }
+
+  .about-visual{
+    display:grid;
+    grid-template-rows:auto 1fr;
+    gap:1.2rem;
+    align-content:stretch;
+    min-height:100%;
+  }
+
+  .lineup-inline{
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+  }
+
+  .lineup-inline-title{
+    margin-top:0;
+    color:#fff3e3;
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.3rem,2.15vw,2rem);
+    font-weight:700;
+    line-height:.92;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    text-align:center;
+  }
+
+  .lineup-grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:.6rem 2.3rem;
+    margin-top:1rem;
+    align-content:start;
+  }
+
+  .lineup-list{
+    list-style:none;
+    display:grid;
+    gap:.46rem;
+  }
+
+  .lineup-list:last-child{
+    text-align:right;
+    justify-items:end;
+  }
+
+  .lineup-list li{
+    color:#f0bf33;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-size:clamp(.88rem,1.2vw,1.25rem);
+    line-height:1.12;
+    text-shadow:0 0 24px rgba(240,191,51,.14);
+  }
+
+  .tickets-header,
+  .reviews-header{
+    text-align:center;
+    margin-bottom:2rem;
+  }
+
+  .tickets-header p,
+  .reviews-header p{
+    max-width:760px;
+    margin:0 auto;
+    color:var(--muted);
+    line-height:1.78;
+  }
+
+  .ticket-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:1rem;
+  }
+
+  .ticket-card,
+  .review-card,
+  .faq-band,
+  .gallery-panel{
+    background:linear-gradient(180deg, rgba(14,14,14,.95), rgba(7,7,7,.98));
+    border:1px solid rgba(214,174,90,.12);
+    box-shadow:var(--shadow);
+  }
+
+  .ticket-card{
+    padding:1.35rem;
+    border-radius:24px;
+  }
+
+  .ticket-date{
+    display:inline-flex;
+    align-items:center;
+    padding:.5rem .82rem;
+    margin-bottom:1rem;
+    border-radius:999px;
+    background:rgba(214,174,90,.12);
+    color:var(--gold);
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+
+  .ticket-card h3{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.9rem;
+    margin-bottom:.35rem;
+  }
+
+  .venue{
+    color:#f4eadc;
+    font-weight:600;
+    margin-bottom:.35rem;
+  }
+
+  .country{
+    color:var(--muted);
+    font-size:.93rem;
+    margin-bottom:1.2rem;
+  }
+
+  .ticket-actions{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:.7rem;
+  }
+
+  .ticket-actions .btn{
+    min-height:48px;
+    padding:.85rem .8rem;
+    font-size:.71rem;
+  }
+
+  .reviews-full{
+    padding-left:0;
+    padding-right:0;
+  }
+
+  .reviews-full .container{
+    max-width:100%;
+    padding-left:0;
+    padding-right:0;
+  }
+
+  .reviews-header{
+    max-width:var(--max);
+    margin:0 auto 2rem;
+    padding:0 1.25rem;
+  }
+
+  .reviews-layout{
+    display:grid;
+    grid-template-columns:1.08fr .92fr;
+    gap:1rem;
+    align-items:start;
+    max-width:100%;
+    padding:0 1.25rem;
+  }
+
+  .review-main{
+    position:relative;
+    min-height:520px;
+    overflow:hidden;
+    border-radius:var(--radius);
+    border:1px solid rgba(214,174,90,.12);
+    box-shadow:var(--shadow);
+  }
+
+  .review-main::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(90deg, rgba(5,5,5,.9) 0%, rgba(5,5,5,.58) 45%, rgba(5,5,5,.72) 100%),
+      url("assets/gallery-stage-pyro.jpg") center/cover no-repeat;
+  }
+
+  .review-main::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:150px;
+    background:
+      radial-gradient(circle at 16% 100%, rgba(255,170,58,.34), transparent 22%),
+      radial-gradient(circle at 38% 100%, rgba(255,118,28,.32), transparent 18%),
+      radial-gradient(circle at 62% 100%, rgba(255,170,58,.26), transparent 16%),
+      radial-gradient(circle at 82% 100%, rgba(255,118,28,.28), transparent 18%);
+    filter:blur(14px);
+  }
+
+  .review-main-inner{
+    position:relative;
+    z-index:1;
+    padding:2.2rem;
+  }
+
+  .review-stars{
+    display:flex;
+    gap:.35rem;
+    color:var(--gold);
+    font-size:2rem;
+    margin-bottom:1rem;
+  }
+
+  .review-main h2{
+    max-width:680px;
+    font-size:clamp(3rem,5.7vw,5.6rem);
+    margin-bottom:1rem;
+    text-transform:uppercase;
+  }
+
+  .review-main p{
+    max-width:560px;
+    color:#e8d8c5;
+    line-height:1.78;
+  }
+
+  .review-side{
+    display:grid;
+    gap:1rem;
+  }
+
+  .review-card{
+    padding:1.35rem;
+    border-radius:24px;
+  }
+
+  .mini-stars{
+    color:var(--gold);
+    letter-spacing:.16em;
+    margin-bottom:.9rem;
+  }
+
+  .review-card blockquote{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.95rem;
+    line-height:1.08;
+    margin-bottom:.85rem;
+  }
+
+  .review-card p{
+    color:var(--muted);
+    line-height:1.65;
+    font-size:.94rem;
+  }
+
+  .gallery-full{
+    padding-left:0;
+    padding-right:0;
+  }
+
+  .gallery-full .container{
+    max-width:100%;
+    padding-left:0;
+    padding-right:0;
+  }
+
+  .gallery-bar{
+    padding:1.5rem 1.25rem;
+    text-align:center;
+    background:linear-gradient(135deg, #3a120b 0%, #6a1d10 35%, #8d2d17 100%);
+    border-bottom:1px solid rgba(214,174,90,.16);
+  }
+
+  .gallery-bar h2{
+    font-size:clamp(2.4rem,4.6vw,4rem);
+    color:#fff4e8;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+  }
+
+  .gallery-bar p{
+    margin:.55rem auto 0;
+    max-width:640px;
+    color:#f1d7bb;
+    font-size:.98rem;
+    line-height:1.7;
+  }
+
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:0;
+    width:100%;
+  }
+
+  .gallery-tile{
+    position:relative;
+    min-height:290px;
+    overflow:hidden;
+    background:#090909;
+    border-right:1px solid rgba(255,255,255,.03);
+    border-bottom:1px solid rgba(255,255,255,.03);
+  }
+
+  .gallery-tile img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .45s ease;
+  }
+
+  .gallery-tile:hover img{
+    transform:scale(1.03);
+  }
+
+  .gallery-cta{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:1.5rem;
+    background:
+      radial-gradient(circle at top, rgba(214,174,90,.12), transparent 22%),
+      linear-gradient(180deg, rgba(21,12,9,.98), rgba(8,8,8,.98));
+    text-decoration:none;
+  }
+
+  .gallery-cta-inner{max-width:250px}
+
+  .gallery-cta-mark{
+    width:62px;
+    height:62px;
+    margin:0 auto 1rem;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:rgba(214,174,90,.12);
+    color:var(--gold);
+    font-weight:800;
+    letter-spacing:.08em;
+  }
+
+  .gallery-cta strong{
+    display:block;
+    margin-bottom:.55rem;
+    color:#fff2df;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:.78rem;
+  }
+
+  .gallery-cta p{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:.94rem;
+    margin-bottom:1rem;
+  }
+
+  .faq-band{
+    overflow:hidden;
+    border-radius:34px;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(214,174,90,.09), transparent 18%),
+      radial-gradient(circle at 90% 80%, rgba(214,174,90,.08), transparent 18%),
+      linear-gradient(135deg, rgba(12,12,12,.98), rgba(19,10,6,.98));
+  }
+
+  .faq-band-inner{
+    padding:2.2rem 1.6rem;
+    text-align:center;
+  }
+
+  .faq-band p{
+    max-width:620px;
+    margin:1rem auto 1.5rem;
+    color:var(--muted);
+    line-height:1.75;
+  }
+
+  .social-links-inline{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:1rem;
+    padding-top:.5rem;
+  }
+
+  .social-inline{
+    display:inline-flex;
+    align-items:center;
+    gap:.75rem;
+    padding:.85rem 1rem;
+    text-decoration:none;
+    border-radius:999px;
+    background:rgba(255,255,255,.02);
+    border:1px solid rgba(214,174,90,.08);
+    color:var(--muted);
+  }
+
+  .social-inline-mark{
+    width:38px;
+    height:38px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:rgba(214,174,90,.12);
+    color:var(--gold);
+    font-weight:800;
+    letter-spacing:.06em;
+  }
+
+  footer{
+    padding:2rem 1.25rem 2.5rem;
+    color:var(--muted);
+  }
+
+  .footer-row{
+    max-width:var(--max);
+    margin:0 auto;
+    padding-top:1.25rem;
+    border-top:1px solid rgba(214,174,90,.08);
+    display:flex;
+    justify-content:space-between;
+    gap:1rem;
+    font-size:.92rem;
+  }
+
+  @media (max-width: 1100px){
+    .about-shell,
+    .reviews-layout{
+      grid-template-columns:1fr;
+    }
+
+    .about-copy .section-title{
+      font-size:clamp(2.25rem,7vw,4rem);
+      line-height:.95;
+    }
+
+    .about-visual{
+      grid-template-rows:auto auto;
+      min-height:auto;
+    }
+
+    .about-image img{
+      min-height:340px;
+    }
+
+    .ticket-grid{
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 840px){
+    .topbar-inner,
+    .footer-row{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+
+    .nav-links{
+      flex-wrap:wrap;
+      gap:.7rem 1rem;
+    }
+
+    .hero{
+      min-height:auto;
+      padding-top:8rem;
+    }
+
+    .ticket-grid,
+    .ticket-actions{
+      grid-template-columns:1fr;
+    }
+
+    .gallery-grid{
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-tile{
+      min-height:260px;
+    }
+  }
+
+  @media (max-width: 540px){
+    section{padding:4rem 1rem}
+    .hero{padding:7.1rem 1rem 4rem}
+    .topbar-inner{padding:.9rem 1rem}
+    .brand-logo{width:min(220px, 64vw)}
+    .btn,
+    .hero-actions .btn{width:100%}
+    .gallery-grid{grid-template-columns:1fr}
+    .lineup-grid{grid-template-columns:1fr}
+    .about-copy,
+    .ticket-card,
+    .review-card,
+    .faq-band-inner{padding:1.2rem}
+    .about-copy{padding:0}
+    .about-copy .section-title{
+      font-size:clamp(2rem,9vw,3rem);
+      line-height:.95;
+      margin-bottom:1rem;
+    }
+    .about-image img{
+      min-height:260px;
+      border-radius:22px;
+    }
+    .lineup-inline-title{
+      font-size:clamp(1.35rem,6.4vw,2rem);
+    }
+    .lineup-list:last-child{
+      text-align:left;
+      justify-items:start;
+    }
+    .review-main-inner{padding:1.4rem}
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/arena-of-fire-logo.png" alt="The Rock Orchestra Arena of Fire">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#tickets">Tour Dates</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media">
+        <video autoplay muted loop playsinline poster="assets/AOF-Stage-Cover.jpg">
+          <source src="assets/arena-of-fire.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-inner fade">
+        <div class="hero-logo-lockup" aria-label="The Rock Orchestra Arena of Fire">
+          <img src="assets/arena-of-fire-logo.png" alt="The Rock Orchestra Arena of Fire">
+        </div>
+        <p class="hero-copy">
+          The Rock Orchestra returns with their new show to ignite the flames of legendary Rock & Metal with the beauty of classical and the power of pyro.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tickets">Find Your City</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tour-banner">
+      <div class="tour-banner-inner">
+        <h2 class="title">Arena Of Fire Live UK Tour</h2>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-shell">
+        <div class="about-copy fade">
+          <div class="eyebrow">About The Show</div>
+          <h2 class="title section-title">THE ARENA<br>OF FIRE</h2>
+          <p class="section-copy">
+            After years of touring the world in concert halls and theatres, performing to almost 1,000,000 guests, The Rock Orchestra returns with the Arena of Fire. A full scale arena spectacle marrying the beauty of classical and the power of pyro. A spellbinding 120-minute concert with the band joined by featuring singers, choir and fire performers.<br><br>
+            Igniting the flames of legendary Rock & Metal songs with the help of pyro displays and fire performers, The Rock Orchestra presents its epic new spectacle: Arena of Fire.<br><br>
+            Prepare for a spellbinding 90-minute concert, as 14 classical musicians breath beautifully dark energy into iconic songs.
+          </p>
+        </div>
+        <div class="about-visual fade">
+          <div class="about-image">
+            <img src="assets/AOF-Stage-Cover.jpg" alt="The Rock Orchestra live stage production with fire">
+          </div>
+          <div class="lineup-inline">
+            <h3 class="lineup-inline-title">PERFORMING THE MUSIC OF</h3>
+            <div class="lineup-grid">
+              <ul class="lineup-list">
+                <li>METALLICA</li>
+                <li>SYSTEM OF A DOWN</li>
+                <li>GUNS N ROSES</li>
+                <li>THE ROLLING STONES</li>
+                <li>THE CRANBERRIES</li>
+                <li>LINKIN PARK</li>
+                <li>AC/DC</li>
+              </ul>
+              <ul class="lineup-list">
+                <li>KORN</li>
+                <li>EVANESCENCE</li>
+                <li>MCR</li>
+                <li>LED ZEPPLIN</li>
+                <li>AEROSMITH</li>
+                <li>PAPA ROACH</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tickets">
+      <div class="container">
+        <div class="tickets-header fade">
+          <div class="eyebrow" style="justify-content:center;">Tour Dates</div>
+          <h2 class="title section-title">Choose your city.</h2>
+          <p>
+            Arena of Fire is currently set to the 8-date UK run: Leeds, Liverpool, Bournemouth, Belfast, Cardiff, Birmingham, London and Brighton.
+          </p>
+        </div>
+        <div class="ticket-grid" id="tickets-grid"></div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reviews-full">
+      <div class="container">
+        <div class="reviews-header fade">
+          <div class="eyebrow" style="justify-content:center;">Reviews</div>
+          <h2 class="title section-title">What audiences are saying.</h2>
+        </div>
+
+        <div class="reviews-layout fade">
+          <div class="review-main">
+            <div class="review-main-inner">
+              <div class="review-stars" aria-label="5 stars">
+                <span>&#9733;</span>
+                <span>&#9733;</span>
+                <span>&#9733;</span>
+                <span>&#9733;</span>
+                <span>&#9733;</span>
+              </div>
+              <h2 class="title">EVERY ROCK FAN SHOULD SEE AND HEAR THIS CONCERT!</h2>
+              <p>
+                Lead with the biggest audience reaction and let the fire, lighting and scale of the production sell the energy of Arena of Fire before visitors even reach the gallery.
+              </p>
+            </div>
+          </div>
+
+          <div class="review-side">
+            <article class="review-card">
+              <div class="mini-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote>You're mad if you don't go - truly amazing.</blockquote>
+              <p>Fast, punchy and ideal as the next supporting quote under the main headline review.</p>
+            </article>
+            <article class="review-card">
+              <div class="mini-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote>Candles, rock, metal, strings - it really works!</blockquote>
+              <p>This one explains the concept while still sounding like a genuine audience reaction.</p>
+            </article>
+            <article class="review-card">
+              <div class="mini-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote>First class entertainment by first class musicians.</blockquote>
+              <p>Strong for credibility and useful to balance the spectacle with musicianship.</p>
+            </article>
+            <article class="review-card">
+              <div class="mini-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <blockquote>Absolutely epic from start to finish.</blockquote>
+              <p>Audience praise that reinforces the scale and atmosphere without changing the layout.</p>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="faq-band fade">
+          <div class="faq-band-inner">
+            <div class="eyebrow" style="justify-content:center;">FAQs</div>
+            <h2 class="title section-title" style="margin-bottom:0;">Need more information before you book?</h2>
+            <p>
+              Ticketing, age guidance, accessibility, transfers, strobes and venue questions are all covered on the official Rock Orchestra FAQ page.
+            </p>
+            <a class="btn btn-primary" href="https://the-rock-orchestra.com/faqs/" target="_blank" rel="noreferrer">Reveal FAQs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-full">
+      <div class="container">
+        <div class="gallery-bar fade">
+          <h2 class="title">Gallery</h2>
+          <p>Stage fire, crowd energy, masked strings and the full Arena of Fire production, with Instagram woven into the section.</p>
+        </div>
+
+        <div class="gallery-grid fade">
+          <figure class="gallery-tile">
+            <img src="assets/gallery-stage-pyro.jpg" alt="The Rock Orchestra Arena of Fire with full pyro columns">
+          </figure>
+          <figure class="gallery-tile">
+            <img src="assets/gallery-vocal-fire.jpg" alt="Lead vocalist on stage with flame effect">
+          </figure>
+          <figure class="gallery-tile">
+            <img src="assets/gallery-stage-fireline.jpg" alt="Wide stage shot with full stage lighting and fire line">
+          </figure>
+          <figure class="gallery-tile">
+            <img src="assets/gallery-crowd.jpg" alt="Crowd raising hands during a Rock Orchestra show">
+          </figure>
+          <figure class="gallery-tile">
+            <img src="assets/gallery-violin-red.jpg" alt="Violin performer framed by fire">
+          </figure>
+          <figure class="gallery-tile">
+            <img src="assets/gallery-violin-blue.jpg" alt="Violinist with masked styling in blue light">
+          </figure>
+          <figure class="gallery-tile">
+            <img src="assets/gallery-violin-mask.jpg" alt="Close violin performance with stage fire line">
+          </figure>
+          <a class="gallery-tile gallery-cta" href="https://www.instagram.com/therockorchestra/?hl=en" target="_blank" rel="noreferrer">
+            <div class="gallery-cta-inner">
+              <div class="gallery-cta-mark">IG</div>
+              <strong>Instagram</strong>
+              <p>See more live shots, tour moments and behind-the-scenes content from The Rock Orchestra.</p>
+              <span class="btn btn-primary">View Instagram</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="social-links-inline fade">
+        <a class="social-inline" href="https://www.instagram.com/therockorchestra/?hl=en" target="_blank" rel="noreferrer">
+          <span class="social-inline-mark">IG</span>
+          <span>@therockorchestra</span>
+        </a>
+        <a class="social-inline" href="https://www.facebook.com/therockorchestrauk/" target="_blank" rel="noreferrer">
+          <span class="social-inline-mark">FB</span>
+          <span>Facebook</span>
+        </a>
+        <a class="social-inline" href="https://www.youtube.com/results?search_query=The+Rock+Orchestra+official" target="_blank" rel="noreferrer">
+          <span class="social-inline-mark">YT</span>
+          <span>YouTube</span>
+        </a>
+      </div>
+
+      <div class="footer-row">
+        <p>The Rock Orchestra | Arena of Fire Live UK Tour</p>
+        <p>Structured to follow the Paw Patrol page flow with The Rock Orchestra branding.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tourDates = [
+      {
+        dateLabel: "1 Oct 2026",
+        city: "Leeds",
+        venue: "first direct bank arena",
+        country: "England",
+        eventbrite: "https://www.eventbrite.co.uk/e/the-rock-orchestra-arena-of-fire-leeds-tickets-1981704961887",
+        booking: "https://www.axs.com/uk/events/1286583/the-rock-orchestra-arena-of-fire-tickets?skin=leeds"
+      },
+      {
+        dateLabel: "2 Oct 2026",
+        city: "Liverpool",
+        venue: "M&S Bank Arena",
+        country: "England",
+        eventbrite: "https://www.eventbrite.co.uk/e/the-rock-orchestra-arena-of-fire-liverpool-tickets-1982285432089",
+        booking: "https://www.mandsbankarena.com/whats-on/the-rock-orchestra-arena-of-fire/"
+      },
+      {
+        dateLabel: "10 Oct 2026",
+        city: "Bournemouth",
+        venue: "BIC Arena",
+        country: "England",
+        eventbrite: "https://sign-up.the-rock-orchestra.com/arena-of-fire-sign-up",
+        booking: "https://tickets.bic.co.uk/30003/30004"
+      },
+      {
+        dateLabel: "16 Oct 2026",
+        city: "Belfast",
+        venue: "SSE Arena",
+        country: "Northern Ireland",
+        eventbrite: "https://sign-up.the-rock-orchestra.com/arena-of-fire-sign-up",
+        booking: "https://www.ticketmaster.ie/"
+      },
+      {
+        dateLabel: "22 Oct 2026",
+        city: "Cardiff",
+        venue: "Utilita Arena Cardiff",
+        country: "Wales",
+        eventbrite: "https://www.eventbrite.co.uk/e/the-rock-orchestra-arena-of-fire-cardiff-tickets-1982426802933?aff=ebdssbdestsearch",
+        booking: "https://www.ticketmaster.co.uk/the-rock-orchestra-arena-of-fire-cardiff-22-10-2026/event/3600643606499698"
+      },
+      {
+        dateLabel: "23 Oct 2026",
+        city: "Birmingham",
+        venue: "Utilita Arena Birmingham",
+        country: "England",
+        eventbrite: "https://www.eventbrite.co.uk/e/the-rock-orchestra-arena-of-fire-birmingham-tickets-1982512348803",
+        booking: "https://www.axs.com/uk/events/1320915/the-rock-orchestra-tickets?skin=utilitabirmingham"
+      },
+      {
+        dateLabel: "25 Oct 2026",
+        city: "London",
+        venue: "Wembley Arena",
+        country: "England",
+        eventbrite: "https://sign-up.the-rock-orchestra.com/arena-of-fire-sign-up",
+        booking: "https://www.axs.com/uk"
+      },
+      {
+        dateLabel: "30 Oct 2026",
+        city: "Brighton",
+        venue: "Brighton Centre",
+        country: "England",
+        eventbrite: "https://sign-up.the-rock-orchestra.com/arena-of-fire-sign-up",
+        booking: "https://sign-up.the-rock-orchestra.com/arena-of-fire-sign-up"
+      }
+    ];
+
+    const ticketsRoot = document.getElementById("tickets-grid");
+    const fallbackCities = new Set(["Bournemouth", "Brighton", "London", "Belfast"]);
+
+    tourDates.forEach((show) => {
+      const ticketLink = fallbackCities.has(show.city) ? show.booking : show.eventbrite;
+      const card = document.createElement("article");
+      card.className = "ticket-card fade";
+      card.innerHTML = `
+        <div class="ticket-date">${show.dateLabel}</div>
+        <h3>${show.city}</h3>
+        <p class="venue">${show.venue}</p>
+        <div class="ticket-actions">
+          <a class="btn btn-primary" href="${ticketLink}" target="_blank" rel="noreferrer">Tickets</a>
+        </div>
+      `;
+      ticketsRoot.appendChild(card);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".fade").forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
